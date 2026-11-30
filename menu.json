@@ -1,0 +1,876 @@
+{
+ "updated": "2026-11-30T20:04:04+00:00",
+ "feed_built": "11/30/2026 3:04:01 PM",
+ "source": "https://my.wlu.edu/x21625.xml",
+ "venues": {
+  "Cafe 77": {
+   "Monday": [
+    {
+     "section": "Daily Special",
+     "items": [
+      "Crispy Chicken Caesar Wrap",
+      "Crinkle Cut Fries - Fountain Drink"
+     ]
+    }
+   ],
+   "Tuesday": [
+    {
+     "section": "Daily Special",
+     "items": [
+      "Pesto Grilled Cheese",
+      "Crinkle Cut Fries - Fountain Drink"
+     ]
+    }
+   ],
+   "Wednesday": [
+    {
+     "section": "Daily Special",
+     "items": [
+      "Buffalo Chicken Wrap",
+      "Crinkle Cut Fries - Fountain Drink"
+     ]
+    }
+   ],
+   "Thursday": [
+    {
+     "section": "Daily Special",
+     "items": [
+      "Bacon Cheddar Smashburger",
+      "Crinkle Cut Fries - Fountain Drink"
+     ]
+    }
+   ],
+   "Friday": [
+    {
+     "section": "Daily Special",
+     "items": [
+      "Chicken Cheesesteak Wrap",
+      "Crinkle Cut Fries - Fountain Drink"
+     ]
+    }
+   ]
+  },
+  "Marketplace Breakfast": {
+   "Monday": [
+    {
+     "section": "Menu",
+     "items": [
+      "Acai Chia Pudding",
+      "Pancake/Waffle/French Toast Topping Bar",
+      "Scrambled Eggs",
+      "Cheesy Scrambled Eggs",
+      "Mini Potato Pancakes",
+      "Sausage Patty",
+      "Belgian Waffles"
+     ]
+    }
+   ],
+   "Tuesday": [
+    {
+     "section": "Menu",
+     "items": [
+      "Scrambled Eggs",
+      "Cheesy Scrambled Eggs",
+      "French Toast Sticks",
+      "Home Fries",
+      "Citrus & Honey Parfait",
+      "Turkey Sausage Links"
+     ]
+    }
+   ],
+   "Wednesday": [
+    {
+     "section": "Menu",
+     "items": [
+      "Pancake/Waffle/French Toast Topping Bar",
+      "Scrambled Eggs",
+      "Cheesy Scrambled Eggs",
+      "Buttermilk Pancakes",
+      "Sweet Potato Tots",
+      "Sausage patty",
+      "Strawberries & Cottage Cheese"
+     ]
+    }
+   ],
+   "Thursday": [
+    {
+     "section": "Menu",
+     "items": [
+      "Turkey Sausage Links",
+      "Cinnamon Raisin French Toast Casserole",
+      "Cottage Cheese w/ Peaches & Granola",
+      "Scrambled Eggs",
+      "Cheesy Scrambled Eggs",
+      "Home Fries"
+     ]
+    }
+   ],
+   "Friday": [
+    {
+     "section": "Menu",
+     "items": [
+      "Acai Chia Pudding",
+      "Scrambled Eggs",
+      "Cheesy Scrambled Eggs",
+      "Hash Brown Patty",
+      "Chicken Sausage Links",
+      "Waffle Sticks"
+     ]
+    }
+   ]
+  },
+  "Marketplace Lunch": {
+   "Sunday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Honey Fried Chicken",
+      "Coleslaw",
+      "Macaroni & Cheese",
+      "Double Chocolate Chunk Muffin",
+      "Backyard Pasta Salad",
+      "California Vegetable Medley",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Pancake/Waffle/French Toast Topping Bar",
+      "Grilled Chicken Breast",
+      "Scrambled Eggs",
+      "Cheesy Scrambled Eggs",
+      "Pancakes",
+      "Mini Potato Pancakes",
+      "Chicken Sausage Links",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Chicken Noodle Soup",
+      "Loaded Baked Potato Soup"
+     ]
+    }
+   ],
+   "Monday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Roasted Asparagus",
+      "Pita Bread",
+      "Insalata Mista",
+      "Mediterranean Orzo Salad",
+      "Shrimp Scampi",
+      "Primavera Italian Vegetables",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Garlic Soy Broccoli",
+      "General Tso's Chicken",
+      "Pork Potstickers",
+      "White Rice",
+      "Dumpling Sauce",
+      "Guoqiao Mixian (Rice Noodle Soup)",
+      "Tofu Chow Mein"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Sub Roll",
+      "Philly/French Dip Topping Bar",
+      "Fried Brussels Sprouts",
+      "Grilled Chicken Breast",
+      "Chicken Philly Cheese Steak",
+      "House Fries",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Stuffed Shells w/Spicy Marinara",
+      "Pepperoni Pizza",
+      "Spinach, Artichoke, Feta Pizza",
+      "White Pizza",
+      "Alfredo Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Italian Wedding Soup",
+      "Tomato Basil Soup"
+     ]
+    }
+   ],
+   "Tuesday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Taco Topping Bar",
+      "Mexican Pinto Beans",
+      "Mexican Street Corn",
+      "Bean Enchilada",
+      "Pork Carnitas",
+      "Cilantro Lime Rice",
+      "Flour Tortilla",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Garlic Soy Broccoli",
+      "General Tso's Chicken",
+      "Pork Potstickers",
+      "White Rice",
+      "Dumpling Sauce",
+      "Guoqiao Mixian (Rice Noodle Soup)",
+      "Tofu Chow Mein"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Potato Hamburger Bun",
+      "Burger & Steak Sandwich Topping Bar",
+      "Hamburger",
+      "Grilled Chicken Breast",
+      "Crinkle Cut Fries",
+      "Broccoli & Cheese Bites",
+      "Sauteed Mushrooms & Onions",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Vegetarian Chili Mac",
+      "Cheese Pizza",
+      "Chicken, Bacon, & Queso Pizza",
+      "Hot Honey Pepperoni Pizza",
+      "Marinara Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Broccoli Cheddar Soup",
+      "Chicken Noodle Soup"
+     ]
+    }
+   ],
+   "Wednesday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Chicken Stir Fry",
+      "Braised Bok Choy",
+      "Braised Chinese Eggplant",
+      "Vegan Fried Rice",
+      "Asian Chopped Salad",
+      "Assorted Rolls",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Aloo Gajar Matar",
+      "Naan",
+      "Cauliflower Tikka Masala",
+      "Chicken Biryani",
+      "Mitti Handi Dal (Pigeon Peas)",
+      "Saag Paneer (Cheese & Greens)",
+      "Raita Cucumber Lime Sauce"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Potato Hamburger Bun",
+      "Chicken Sandwich Topping Bar",
+      "Grilled Chicken Breast",
+      "Fried Chicken Fillet",
+      "House Fries",
+      "Fried Green Beans",
+      "Potato Salad",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Kale Pesto",
+      "Chef's Choice Pasta",
+      "Margherita Pizza",
+      "Meat Lover's Pizza",
+      "Pepperoni Pizza",
+      "Butternut Squash Ravioli"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Potato Leek Soup",
+      "Tomato Basil Soup"
+     ]
+    }
+   ],
+   "Thursday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Gyro Topping Bar",
+      "Pita Bread",
+      "Gyro Meat",
+      "Lemon Oregano Portabella",
+      "Lemon Roasted Potatoes",
+      "Greek Salad",
+      "Fresh Vegetable Medley",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Aloo Gajar Mata",
+      "Naan",
+      "Cauliflower Tikka Masala",
+      "Chicken Biryani",
+      "Mitti Handi Dal (Pigeon Peas)",
+      "Saag Paneer (Cheese & Greens)",
+      "Raita Cucumber Lime Sauce"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Bacon",
+      "Potato Hamburger Bun",
+      "Burger & Steak Sandwich Topping Bar",
+      "Hamburger",
+      "Grilled Chicken Breast",
+      "Crinkle Cut Fries",
+      "Potato Skins",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Pasta Primavera",
+      "Cheese Pizza",
+      "Chicken Bacon Ranch Pizza",
+      "Hot Honey Pepperoni Pizza",
+      "Marinara Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Roasted Celeriac & Garlic",
+      "Winter Vegetable"
+     ]
+    }
+   ],
+   "Friday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Grilled Coulotte Steak",
+      "Sauteed Green Beans",
+      "Sauteed Mushrooms & Onions",
+      "Mashed Potatoes",
+      "Roasted Ratatouille",
+      "Yeast Roll",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Aloo Gajar Matar",
+      "Naan",
+      "Cauliflower Tikka Masala",
+      "Chicken Biryani",
+      "Mitti Handi Dal (Pigeon Peas)",
+      "Saag Paneer (Cheese & Greens)",
+      "Raita Cucumber Lime Sauce"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Potato Hamburger Bun",
+      "Fish Sandwich Topping Bar",
+      "Grilled Chicken Breast",
+      "Mini Turkey Corn Dogs",
+      "Beer Battered Cod",
+      "Old Bay Fries",
+      "Hushpuppies",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Baked Ziti w/Meat Sauce",
+      "Buffalo Chicken Pizza",
+      "Four Cheese Pizza",
+      "Pepperoni Pizza",
+      "White Wine Garlic Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Corn & Andouille Chowder",
+      "Hearty Vegetable Soup"
+     ]
+    }
+   ]
+  },
+  "Marketplace Dinner": {
+   "Sunday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Honey Roasted Carrots",
+      "Blackened Chicken",
+      "Roasted Okra & Tomatoes",
+      "Sun-Dried Tomato Penne",
+      "Beet & Goat Cheese Salad",
+      "Creole Sauce",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Beef w/Broccoli",
+      "Vegetable Egg Roll",
+      "Sesame Green Beans",
+      "Vegetable Lo Mein",
+      "White Rice",
+      "Hot & Sour Soup"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Chicken Tenders Topping Bar",
+      "Grilled Chicken Breast",
+      "Chicken Tenders",
+      "Spinach Artichoke Dip",
+      "Pita Chips",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Garlic Knots",
+      "Cheese Pizza",
+      "Pepperoni Pizza",
+      "Wild Mushroom & Prosciutto Pizza",
+      "Marinara Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Chicken Noodle Soup",
+      "Loaded Baked Potato Soup"
+     ]
+    }
+   ],
+   "Monday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Cumin Spiced Black Beans",
+      "Southwest Stuffed Pepper",
+      "Cilantro Lime Rice",
+      "Hawaiian Roll",
+      "Palomilla Steak",
+      "Roasted Summer Squash",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Beef w/Broccoli",
+      "Vegetable Egg Roll",
+      "Sesame Green Beans",
+      "Vegetable Lo Mein",
+      "White Rice",
+      "Hot & Sour Soup"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Potato Hot Dog Bun",
+      "Hot Dog Topping Bar",
+      "Grilled Chicken Breast",
+      "Beef Hot Dog",
+      "Hot Dog Chili",
+      "Potato Skins",
+      "Cheese Sauce",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Stuffed Shells w/Spicy Marinara",
+      "Pepperoni Pizza",
+      "Spinach, Artichoke, Feta Pizza",
+      "White Pizza",
+      "Alfredo Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Italian Wedding Soup",
+      "Tomato Basil Soup"
+     ]
+    }
+   ],
+   "Tuesday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Macaroni & Cheese Bar"
+     ]
+    },
+    {
+     "section": "Global Kitchen",
+     "items": [
+      "Beef Taco",
+      "Taco Topping Bar",
+      "Mexican Rice",
+      "Refried Beans"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Chicken Tenders",
+      "Chicken Tenders Topping Bar",
+      "Plant Based Chicken Nuggets",
+      "Curly Fries",
+      "Mozzarella Sticks",
+      "Marinara Sauce",
+      "Grilled Chicken",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Spaghetti",
+      "Cheese Pizza",
+      "Pepperoni Pizza",
+      "Breadsticks",
+      "Marinara Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Broccoli Cheddar Soup",
+      "Chicken Noodle Soup"
+     ]
+    }
+   ],
+   "Wednesday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Caribbean Coleslaw",
+      "Jamaican Coconut Rice",
+      "Jamaican Red Pea Stew",
+      "Jerk Pork",
+      "Assorted Rolls",
+      "Caribbean Vegetable Blend",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Potato Hamburger Bun",
+      "Burger & Steak Sandwich Topping Bar",
+      "Turkey Burger",
+      "Grilled Chicken Breast",
+      "Crinkle Cut Fries",
+      "Pierogis",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Kale Pesto",
+      "Chef's Choice Pasta",
+      "Margherita Pizza",
+      "Meat Lover's Pizza",
+      "Pepperoni Pizza",
+      "Butternut Squash Ravioli"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Potato Leek Soup",
+      "Tomato Basil Soup"
+     ]
+    }
+   ],
+   "Thursday": [
+    {
+     "section": "Daily Dish & Global Kitchen",
+     "items": [
+      "Carved Prime Rib w/Au Jus & Horseradish Chantilly",
+      "Spiced Apple Cider Roasted Chicken",
+      "Roasted Garlic & Rosemary Baby Potatoes",
+      "Butternut Squash & Fusilli Pasta w/ Sage Cream",
+      "Maple Glazed Roasted Brussels Sprouts",
+      "Brown Butter Green Beans w/Lemon & Crispy Shallots"
+     ]
+    },
+    {
+     "section": "Salad Bar",
+     "items": [
+      "Pomegranate & Fennel Salad",
+      "Winter Kale Salad",
+      "Specialty Meats & Cheeses",
+      "Shrimp Cocktail"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Assorted Rolls",
+      "Whipped Butter"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Roasted Celeriac & Garlic",
+      "Winter Vegetable"
+     ]
+    }
+   ],
+   "Friday": [
+    {
+     "section": "Daily Dish",
+     "items": [
+      "Bean Ragout",
+      "Caponata",
+      "Italian Salad",
+      "Chicken Piccata Farfalle",
+      "Cauliflower Puttanesca",
+      "Yeast Roll",
+      "White Rice"
+     ]
+    },
+    {
+     "section": "Lex Grill",
+     "items": [
+      "Sub Roll",
+      "Po'Boy Topping Bar",
+      "Grilled Chicken Breast",
+      "Mini Turkey Corn Dogs",
+      "Cajun Fries",
+      "Popcorn Shrimp",
+      "Steamed Vegetables"
+     ]
+    },
+    {
+     "section": "Pizza & Pasta",
+     "items": [
+      "Chef's Choice Pasta",
+      "Baked Ziti w/Meat Sauce",
+      "Buffalo Chicken Pizza",
+      "Four Cheese Pizza",
+      "Pepperoni Pizza",
+      "White Wine Garlic Sauce"
+     ]
+    },
+    {
+     "section": "Soup",
+     "items": [
+      "Corn & Andouille Chowder",
+      "Hearty Vegetable Soup"
+     ]
+    }
+   ]
+  },
+  "Sorority Dining": {
+   "Monday": [
+    {
+     "section": "Sorority Lunch",
+     "items": [
+      "Sunbutter Sauce",
+      "Asparagus w/Tomatoes",
+      "Spinach Pesto Chicken",
+      "Chickpeas w/Sweet Potato",
+      "Citrus Quinoa",
+      "Lemon Shrimp"
+     ]
+    },
+    {
+     "section": "Sorority Dinner",
+     "items": [
+      "Garlic Bread",
+      "Roasted Broccoli",
+      "Fettucine",
+      "Red Rosemary Potatoes",
+      "Au Poivre Sauce",
+      "Peppercorn Steak"
+     ]
+    }
+   ],
+   "Tuesday": [
+    {
+     "section": "Sorority Breakfast",
+     "items": [
+      "Bacon",
+      "Scrambled Eggs",
+      "Chocolate Chip Pancakes",
+      "Pancakes",
+      "Tater Tots"
+     ]
+    },
+    {
+     "section": "Sorority Lunch",
+     "items": [
+      "Taco Topping Bar",
+      "Flour Tortilla",
+      "Black Beans w/Green Chiles",
+      "Calabacitas (Mexican Zucchini)",
+      "Ancho Spiced Chicken",
+      "Tortilla Chips",
+      "Mexican Rice",
+      "Queso"
+     ]
+    },
+    {
+     "section": "Sorority Dinner",
+     "items": [
+      "Garlic Brussels Sprouts",
+      "Chicken Fricassee",
+      "Fried Green Beans",
+      "Vegetable Risotto",
+      "Baked Sweet Potato"
+     ]
+    }
+   ],
+   "Wednesday": [
+    {
+     "section": "Sorority Lunch",
+     "items": [
+      "Glazed Beets",
+      "Roasted Carrots w/Walnuts",
+      "Rosemary Chicken Breast",
+      "Apple & Brie Flatbread",
+      "French Fries"
+     ]
+    },
+    {
+     "section": "Sorority Dinner",
+     "items": [
+      "Citrus Broccolini",
+      "Farfalle Pasta",
+      "Red Pepper Pesto",
+      "Hawaiian Roll",
+      "Mediterranean Salmon",
+      "Vegetable & Feta Strata"
+     ]
+    }
+   ],
+   "Thursday": [
+    {
+     "section": "Sorority Breakfast",
+     "items": [
+      "Oat & Honey Granola",
+      "Vanilla Fat Free Greek Yogurt",
+      "Mixed Berries",
+      "Mixed Berries",
+      "Red Grapes",
+      "Pineapple",
+      "Breakfast Burrito",
+      "Vegetarian Breakfast Burrito",
+      "Scrambled Eggs",
+      "Chicken Sausage Links",
+      "Hash Brown Patty"
+     ]
+    },
+    {
+     "section": "Sorority Lunch",
+     "items": [
+      "Asian Cucumber Salad",
+      "Mongolian Beef",
+      "Ginger Rice",
+      "Vegetable Stir Fry",
+      "Crispy Tofu",
+      "Vegetable Spring Rolls"
+     ]
+    },
+    {
+     "section": "Sorority Dinner",
+     "items": [
+      "Butter Beans",
+      "Garlic Bread",
+      "Chicken Pizzaiola",
+      "Green Beans w/Lemon",
+      "Roasted Parmesan Polenta",
+      "Red Pepper Zucchini Noodles"
+     ]
+    }
+   ],
+   "Friday": [
+    {
+     "section": "Sorority Lunch",
+     "items": [
+      "Roasted Asparagus",
+      "Caprese Ciabatta",
+      "Curly Fries",
+      "German Potato Salad",
+      "Gluten Free BLT",
+      "Roasted Acorn Squash"
+     ]
+    },
+    {
+     "section": "Sorority Dinner",
+     "items": [
+      "Braised Collard Greens",
+      "Jerk Chicken",
+      "Fried Plantains",
+      "Maque Choux",
+      "Coconut Lime Rice"
+     ]
+    }
+   ]
+  }
+ }
+}

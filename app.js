@@ -31,7 +31,8 @@ const REACTIONS = ['texture','smell','taste','look','temperature','aftertaste',
 const blank = () => ({
   v:1, onboarded:false,
   profile:{ safe:[], barrier:'t', pace:3, noMixed:false, noSaucy:false, nudges:true },
-  foods:{}, logs:[], rest:[], customFoods:[], target:null, parked:[]
+  foods:{}, logs:[], rest:[], customFoods:[], target:null, parked:[],
+  lastBackup:null
 });
 
 let S = load();
@@ -43,10 +44,62 @@ function load(){
     return Object.assign(blank(), JSON.parse(raw));
   }catch(e){ console.warn('could not read save', e); return blank(); }
 }
+let mirrorT;
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }
   catch(e){ toast('Could not save — phone storage may be full'); }
+  // Mirror to IndexedDB shortly after. iOS can evict one store and not the
+  // other, so two copies on the same device is real protection against the
+  // most likely way this data disappears.
+  clearTimeout(mirrorT);
+  mirrorT = setTimeout(() => idbPut(S), 400);
 }
+
+/* ---------------- second copy, in IndexedDB ---------------- */
+const DB_NAME = 'plate', DB_STORE = 'state';
+function idb(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(DB_STORE);
+    r.onsuccess = () => res(r.result);
+    r.onerror   = () => rej(r.error);
+  });
+}
+async function idbPut(v){
+  try{
+    const db = await idb();
+    await new Promise((res, rej) => {
+      const t = db.transaction(DB_STORE, 'readwrite');
+      t.objectStore(DB_STORE).put(JSON.parse(JSON.stringify(v)), 'S');
+      t.oncomplete = res; t.onerror = () => rej(t.error);
+    });
+  }catch(e){ /* mirror is best-effort; localStorage is still primary */ }
+}
+async function idbGet(){
+  try{
+    const db = await idb();
+    return await new Promise((res, rej) => {
+      const t = db.transaction(DB_STORE, 'readonly');
+      const q = t.objectStore(DB_STORE).get('S');
+      q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+    });
+  }catch(e){ return null; }
+}
+
+/* Ask the browser not to evict us. Supported on Chrome/Android and, partially,
+   on iOS for home-screen apps. Harmless where it isn't. */
+async function requestPersistence(){
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      if(!(await navigator.storage.persisted())) await navigator.storage.persist();
+    }
+  }catch(e){}
+}
+
+const daysSinceBackup = () =>
+  S.lastBackup ? Math.floor((Date.now() - new Date(S.lastBackup)) / 864e5) : null;
+const backupOverdue = () =>
+  S.logs.length >= 5 && (daysSinceBackup() === null || daysSinceBackup() >= 14);
 
 /* ---------------- food helpers ---------------- */
 const allFoods = () => SEED_FOODS.concat(S.customFoods);
@@ -289,7 +342,9 @@ function renderToday(){
         The ladder keeps every rung you've climbed — it'll be there tomorrow.</p>
         <button class="btn ghost" onclick="undoRest()">Actually, I'd like a target</button>
       </div>
+      ${backupCard()}
       ${safeFoodsCard()}`;
+    wireMenuRows();
     return;
   }
 
@@ -338,6 +393,9 @@ function renderToday(){
       <button class="btn sm ghost" onclick="swapTarget()">Work on something else</button>
     </div>
 
+    ${menuCard()}
+    ${backupCard()}
+
     <div class="card flat">
       <h3>Not today?</h3>
       <p class="lede">Skipping is a normal part of this, not a failure. Days you
@@ -346,6 +404,125 @@ function renderToday(){
     </div>
 
     ${safeFoodsCard()}`;
+
+  wireMenuRows();
+}
+
+/* ---------------- dining hall ---------------- */
+let menuShown = [];
+
+function menuCard(){
+  if(typeof MENU === 'undefined' || !MENU) return '';
+  const meal = currentMeal();
+  menuShown = menuSuggestions(3);
+
+  if(!menuShown.length){
+    return `<div class="card flat">
+      <span class="eyebrow">On the menu · ${meal.toLowerCase()}</span>
+      <h3>Nothing out today is a near match</h3>
+      <p class="lede">That happens. Eat what works and look again at the next meal.</p>
+      <button class="btn ghost full" onclick="openMenuSheet()">See the whole menu anyway</button>
+    </div>`;
+  }
+
+  return `<div class="card">
+    <span class="eyebrow">Being served now · ${meal.toLowerCase()}</span>
+    <h3>You could actually get these today</h3>
+    <p class="hint">From today's dining menu, ranked by how small a step each one is.</p>
+    <div class="food-list" style="margin-top:2px">
+      ${menuShown.map((o, i) => {
+        const sz = stepSize(o.score);
+        return `<button class="food-row" data-menu="${i}">
+          <div class="nm"><b>${esc(o.food.n)}</b>
+            <small>${esc(o.food.venue)}${o.food.section ? ' · ' + esc(o.food.section) : ''}
+            — like ${esc(o.from)}</small></div>
+          <span class="badge ${sz.c}">${sz.l}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <button class="btn ghost full" onclick="openMenuSheet()">See the whole menu</button>
+    ${MENU.updated ? `<p class="hint" style="text-align:center">Menu updated
+      ${new Date(MENU.updated).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</p>` : ''}
+  </div>`;
+}
+
+function wireMenuRows(){
+  $$('#screen-today [data-menu]').forEach(b => b.addEventListener('click',
+    () => startMenuFood(menuShown[+b.dataset.menu])));
+}
+
+/* A menu line becomes a real food in the ladder so it tracks like anything else. */
+function startMenuFood(o){
+  if(!o) return;
+  const f = o.food;
+  let name = f.libraryName;
+  if(!name){
+    name = f.n;
+    if(!byName(name)){
+      S.customFoods.push({ n:name, c:'menu', t:f.t, p:f.p, f:f.f, k:f.k,
+                           w:f.w, m:f.m, seed:false, venue:f.venue, section:f.section });
+    }
+  }
+  const r = rec(name);
+  if(r.status === 'none') r.status = 'working';
+  S.target = name;
+  save(); renderAll(); openFood(name);
+}
+
+function openMenuSheet(){
+  const day = DAY_NAMES[new Date().getDay()];
+  const foods = todaysMenuFoods(day);
+  const safe = S.profile.safe.map(byName).filter(Boolean);
+
+  const byVenue = {};
+  for(const f of foods){
+    let best = null;
+    for(const sv of safe){
+      const r = similarity(sv, f);
+      if(!best || r.score > best.score) best = { ...r, from:sv.n };
+    }
+    (byVenue[f.venue] = byVenue[f.venue] || []).push({ food:f, ...(best || { score:0, why:[] }) });
+  }
+
+  menuShown = [];
+  const body = Object.keys(byVenue).map(v => {
+    const rows = byVenue[v].map(o => {
+      const i = menuShown.push(o) - 1;
+      const sz = stepSize(o.score);
+      const lib = o.food.libraryName || o.food.n;
+      const known = isSafe(lib);
+      return `<button class="food-row" data-msheet="${i}">
+        <div class="nm"><b>${esc(o.food.n)}</b>
+          <small>${esc(o.food.section || '')}${o.from ? ' · like ' + esc(o.from) : ''}</small></div>
+        ${known ? '<span class="badge">safe</span>'
+                : `<span class="badge ${sz.c}">${sz.l}</span>`}
+      </button>`;
+    }).join('');
+    return `<div class="sheet-sec"><span class="eyebrow">${esc(v)}</span>
+      <div class="food-list">${rows}</div></div>`;
+  }).join('');
+
+  openSheet(`<h2>Today's menu</h2>
+    <p class="hint">${day} · pulled from W&amp;L dining. Tap anything to put it on your ladder.</p>
+    ${body || '<div class="empty"><b>No menu posted for today</b><p class="lede">Weekends and breaks are often blank.</p></div>'}
+    <button class="btn ghost full" style="margin-top:14px" data-close>Close</button>`);
+
+  $$('#sheetBody [data-msheet]').forEach(b => b.addEventListener('click', () => {
+    closeSheet(); startMenuFood(menuShown[+b.dataset.msheet]);
+  }));
+}
+
+function backupCard(){
+  if(!backupOverdue()) return '';
+  const d = daysSinceBackup();
+  return `<div class="card flat" style="border-left:4px solid var(--calm)">
+    <span class="eyebrow">Backup</span>
+    <h3>${d === null ? 'You have never backed this up' : `Last backup was ${d} days ago`}</h3>
+    <p class="lede">Everything lives on this phone only. If Safari clears its data
+    for this site, ${S.logs.length} logged tries go with it. One tap saves a copy
+    to Files or iCloud.</p>
+    <button class="btn primary full" onclick="exportData()">Back up now</button>
+  </div>`;
 }
 
 function safeFoodsCard(){
@@ -951,14 +1128,34 @@ function openSettings(){
   });
 }
 
-function exportData(){
-  const blob = new Blob([JSON.stringify(S, null, 2)], { type:'application/json' });
+async function exportData(){
+  const json = JSON.stringify(S, null, 2);
+  const name = `plate-backup-${todayKey()}.json`;
+
+  // On iOS this opens the share sheet, so the file can go straight into Files /
+  // iCloud Drive. A plain download on a phone is easy to lose.
+  try{
+    const file = new File([json], name, { type:'application/json' });
+    if(navigator.canShare && navigator.canShare({ files:[file] })){
+      await navigator.share({ files:[file], title:'Plate backup' });
+      S.lastBackup = new Date().toISOString(); save();
+      closeSheet(); renderAll();
+      toast('Backed up. Save it in Files or iCloud Drive.');
+      return;
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError') return;   // she tapped cancel
+  }
+
+  const blob = new Blob([json], { type:'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `bite-by-bite-${todayKey()}.json`;
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast('Backup downloaded — AirDrop or email it to yourself');
+  S.lastBackup = new Date().toISOString(); save();
+  renderAll();
+  toast('Backup saved — keep it somewhere you will find it');
 }
 
 function resetAll(){
@@ -969,12 +1166,33 @@ function resetAll(){
 }
 
 /* ---------------- boot ---------------- */
-if(S.onboarded){
-  $('#app').classList.remove('hidden');
-  go('today');
-}else{
-  initOnboarding();
+async function boot(){
+  requestPersistence();
+
+  // localStorage came back empty — check the mirror before assuming this is a
+  // first run, otherwise an eviction silently looks like a fresh install.
+  if(!S.onboarded && !S.logs.length){
+    const mirror = await idbGet();
+    if(mirror && (mirror.onboarded || (mirror.logs || []).length)){
+      S = Object.assign(blank(), mirror);
+      save();
+      recovered = true;
+    }
+  }
+
+  if(S.onboarded){
+    $('#app').classList.remove('hidden');
+    go('today');
+    if(recovered) toast('Your data was restored from this phone\u2019s backup copy');
+  }else{
+    initOnboarding();
+  }
+
+  // Menu loads after the UI is up; the screen re-renders when it arrives.
+  loadMenu().then(m => { if(m && S.onboarded && current === 'today') renderToday(); });
 }
+let recovered = false;
+boot();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () =>
