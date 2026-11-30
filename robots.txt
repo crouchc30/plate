@@ -1,0 +1,3 @@
+# Not meant to be found by search. The app holds no server-side data.
+User-agent: *
+Disallow: /

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Bite by Bite</title>
+<meta name="description" content="A private, offline food tracker.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2F6B4F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bite by Bite">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-palette="#2F6B4F,#C97B5A,#5B8FA8,#8A6FA8">
+
+<!-- ============ ONBOARDING ============ -->
+<div id="onboarding" class="onboard hidden">
+  <div class="onboard-inner">
+
+    <section class="ob-step" data-step="0">
+      <div class="ob-mark" aria-hidden="true"></div>
+      <h1>Bite by Bite</h1>
+      <p class="lede">A private place to widen what you eat — at the speed you
+      actually move, not the speed anyone else wants.</p>
+      <ul class="promise">
+        <li><b>No calories, no weight, no macros.</b> Not what this is for.</li>
+        <li><b>Trying counts.</b> You never have to like it, swallow it, or finish it.</li>
+        <li><b>Your safe foods stay safe.</b> Nothing here will ask you to give one up.</li>
+        <li><b>Stays on your phone.</b> No account, no server, nobody else sees it.</li>
+      </ul>
+      <button class="btn primary" data-next>Start</button>
+    </section>
+
+    <section class="ob-step hidden" data-step="1">
+      <h2>What do you eat now?</h2>
+      <p class="lede">Tap everything you eat comfortably — your safe foods. This is
+      the foundation; everything the app suggests is built outward from here.</p>
+      <p class="hint">Rough is fine. You can change this any time.</p>
+      <input type="search" id="obSearch" class="search" placeholder="Search foods…" autocomplete="off">
+      <div id="obFoodGrid" class="chip-grid"></div>
+      <div class="ob-bar">
+        <span class="count"><b id="obCount">0</b> selected</span>
+        <button class="btn primary" data-next>Next</button>
+      </div>
+    </section>
+
+    <section class="ob-step hidden" data-step="2">
+      <h2>What usually stops you?</h2>
+      <p class="lede">When a food is a no, what's the part that makes it a no? Pick
+      the biggest one — it decides what gets suggested to you.</p>
+      <div id="obBarrier" class="opt-list">
+        <button class="opt" data-barrier="t"><b>Texture</b><span>How it feels in my mouth — mushy, slimy, gritty, stringy</span></button>
+        <button class="opt" data-barrier="smell"><b>Smell</b><span>I can't get near it</span></button>
+        <button class="opt" data-barrier="k"><b>How it looks</b><span>Colour, sheen, bumps, things I can see in it</span></button>
+        <button class="opt" data-barrier="f"><b>Taste</b><span>Too strong, too bitter, too much going on</span></button>
+        <button class="opt" data-barrier="m"><b>Mixing</b><span>Foods touching, sauces, things I can't separate</span></button>
+        <button class="opt" data-barrier="new"><b>Just that it's new</b><span>Unfamiliar is the problem, not any one quality</span></button>
+      </div>
+      <div class="ob-bar"><button class="btn primary" data-next>Next</button></div>
+    </section>
+
+    <section class="ob-step hidden" data-step="3">
+      <h2>How fast?</h2>
+      <p class="lede">This only sets how often the app nudges you. There's no penalty
+      for ignoring it, and you can change it whenever.</p>
+      <div id="obPace" class="opt-list">
+        <button class="opt" data-pace="7"><b>Once a week</b><span>Gentle. Good when the semester is heavy.</span></button>
+        <button class="opt" data-pace="3"><b>A couple times a week</b><span>Steady — a reasonable default.</span></button>
+        <button class="opt" data-pace="1"><b>Most days</b><span>Only if that genuinely feels okay.</span></button>
+      </div>
+      <div class="ob-bar"><button class="btn primary" data-next>Done</button></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+
+  <header class="topbar">
+    <h1 id="screenTitle">Today</h1>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section id="screen-today"    class="screen"></section>
+    <section id="screen-explore"  class="screen hidden"></section>
+    <section id="screen-foods"    class="screen hidden"></section>
+    <section id="screen-progress" class="screen hidden"></section>
+  </main>
+
+  <nav class="tabbar" role="tablist">
+    <button class="tab active" data-screen="today" role="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+      <span>Today</span></button>
+    <button class="tab" data-screen="explore" role="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <span>Explore</span></button>
+    <button class="tab" data-screen="foods" role="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <span>My Foods</span></button>
+    <button class="tab" data-screen="progress" role="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 19v-6"/><path d="M12 19V6"/><path d="M17 19v-9"/></svg>
+      <span>Progress</span></button>
+  </nav>
+
+  <button id="fab" class="fab" aria-label="Log a try">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</div>
+
+<!-- ============ SHEETS ============ -->
+<div id="sheet" class="sheet-wrap hidden">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-grip"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="foods.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
