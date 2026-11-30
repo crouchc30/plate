@@ -434,8 +434,8 @@ function menuCard(){
         const sz = stepSize(o.score);
         return `<button class="food-row" data-menu="${i}">
           <div class="nm"><b>${esc(o.food.n)}</b>
-            <small>${esc(o.food.venue)}${o.food.section ? ' · ' + esc(o.food.section) : ''}
-            — like ${esc(o.from)}</small></div>
+            <small>${esc(o.food.venue)}${o.food.section && o.food.section !== 'Menu'
+              ? ' · ' + esc(o.food.section) : ''} — like ${esc(o.from)}</small></div>
           <span class="badge ${sz.c}">${sz.l}</span>
         </button>`;
       }).join('')}
@@ -504,7 +504,8 @@ function openMenuSheet(){
       const known = isSafe(lib);
       return `<button class="food-row" data-msheet="${i}">
         <div class="nm"><b>${esc(o.food.n)}</b>
-          <small>${esc(o.food.section || '')}${o.from ? ' · like ' + esc(o.from) : ''}</small></div>
+          <small>${[o.food.section && o.food.section !== 'Menu' ? esc(o.food.section) : '',
+                      o.from ? 'like ' + esc(o.from) : ''].filter(Boolean).join(' · ')}</small></div>
         ${known ? '<span class="badge">safe</span>'
                 : `<span class="badge ${sz.c}">${sz.l}</span>`}
       </button>`;
