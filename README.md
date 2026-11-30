@@ -48,8 +48,11 @@ clearing the browser's website data for this site erases everything.
 | Change colours | the `:root` blocks at the top of `styles.css` |
 | Regenerate the icons | `python3 make_icons.py` |
 
-**After any edit, bump `CACHE` in `sw.js`** (`plate-v1` → `-v2`). Otherwise phones
-keep serving the cached old version.
+**After any edit, bump the `CACHE` version in `sw.js`** (`plate-v3` → `-v4`).
+Otherwise phones keep serving the cached old version.
+
+GitHub Pages also caches files for about ten minutes, so a change can look like
+it didn't deploy when it actually did. Wait it out, or pull-to-refresh twice.
 
 You can also add foods from inside the app — My Foods → **Create a food** — which
 is the right move for anything specific to one dining hall.
