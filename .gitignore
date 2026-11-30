@@ -1,2 +1,4 @@
 .verify/
 .DS_Store
+.menu-refresh.log
+.menu-refresh.err
