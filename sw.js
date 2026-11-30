@@ -1,6 +1,6 @@
 /* Offline cache. Bump CACHE whenever you edit a file, or the phone will keep
    serving the old version. */
-const CACHE = 'plate-v2';
+const CACHE = 'plate-v3';
 const ASSETS = ['./','./index.html','./styles.css','./foods.js','./app.js',
                 './manifest.json','./icons/icon-180.png','./icons/icon-192.png',
                 './icons/icon-512.png'];

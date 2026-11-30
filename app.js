@@ -112,7 +112,7 @@ function similarity(a, b){
   if(r.t.hit.length) why.push(`both ${r.t.hit.join(' and ')}`);
   if(r.f.hit.length) why.push(`both ${r.f.hit.join(' and ')}`);
   if(r.k.hit.length) why.push(`same ${r.k.hit[0]} colour`);
-  if(r.p.hit.length) why.push(`both eaten ${r.p.hit[0]}`);
+  if(r.p.hit.length && TAG_LABEL.p[r.p.hit[0]]) why.push(`both eaten ${TAG_LABEL.p[r.p.hit[0]]}`);
   if(r.w.score === 1 && TAG_LABEL.w[a.w]) why.push(`both ${TAG_LABEL.w[a.w]}`);
   if(r.m.score === 1 && TAG_LABEL.m[a.m]) why.push(`both ${TAG_LABEL.m[a.m]}`);
 

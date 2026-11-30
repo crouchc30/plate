@@ -17,6 +17,7 @@ const TAGS = {
 };
 
 const TAG_LABEL = {
+  p: { cold:'cold', room:'at room temperature', warm:'warm', hot:'hot' },
   w: { dry:'dry', moist:'a little moist', wet:'wet', saucy:'saucy' },
   m: { whole:'one whole piece', pieces:'separate pieces', slice:'a slice',
        strips:'strips', liquid:'a liquid', spread:'a spread', mixed:'mixed together' }
