@@ -8,7 +8,7 @@
 # To stop it:  launchctl unload ~/Library/LaunchAgents/com.plate.menu.plist
 
 set -u
-REPO="$HOME/Desktop/bite-by-bite"
+REPO="$HOME/plate"
 LOG="$REPO/.menu-refresh.log"
 cd "$REPO" || exit 1
 

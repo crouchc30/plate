@@ -39,8 +39,17 @@ how the dish is cooked and what's in it. Currently 242 of 256 menu lines get
 tagged; the rest are topping bars and "Chef's Choice", which are skipped on
 purpose.
 
-If the Action ever stops, run `python3 tools/fetch_menu.py` and commit
-`menu.json` yourself — the app behaves identically.
+A launchd job on the Mac (`tools/refresh_menu.sh`, loaded from
+`~/Library/LaunchAgents/com.plate.menu.plist`) does the same thing at 7:30am and
+4:30pm as a fallback for when the Action isn't set up or the repo is quiet.
+
+**The repo lives at `~/plate`, with an alias at `~/Desktop/bite-by-bite`.** It
+can't live on the Desktop: macOS refuses launchd agents access to Desktop,
+Documents and Downloads, and the job fails with "Operation not permitted". Keep
+it out of those three folders.
+
+If everything stops, run `python3 tools/fetch_menu.py` and commit `menu.json`
+yourself — the app behaves identically.
 
 ## Install it on a phone
 
