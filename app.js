@@ -81,9 +81,15 @@ function weights(){
   return w;
 }
 
+/* Jaccard, not hit/min-length. Dividing by the shorter list let a food with one
+   tag score a perfect match against anything sharing that tag — which is how
+   "Water, like Milk — both smooth" ended up as a top suggestion. Dividing by the
+   combined set makes extra unshared qualities count against closeness, so
+   mozzarella sticks read as a bigger step from string cheese than they did. */
 const overlap = (a,b) => {
   const hit = a.filter(x => b.includes(x));
-  return { score: hit.length / Math.max(1, Math.min(a.length, b.length)), hit };
+  const union = new Set([...a, ...b]).size;
+  return { score: hit.length / Math.max(1, union), hit };
 };
 
 function similarity(a, b){
@@ -107,8 +113,8 @@ function similarity(a, b){
   if(r.f.hit.length) why.push(`both ${r.f.hit.join(' and ')}`);
   if(r.k.hit.length) why.push(`same ${r.k.hit[0]} colour`);
   if(r.p.hit.length) why.push(`both eaten ${r.p.hit[0]}`);
-  if(r.w.score === 1) why.push(`both ${TAG_LABEL.w[a.w]}`);
-  if(r.m.score === 1) why.push(`both ${TAG_LABEL.m[a.m]}`);
+  if(r.w.score === 1 && TAG_LABEL.w[a.w]) why.push(`both ${TAG_LABEL.w[a.w]}`);
+  if(r.m.score === 1 && TAG_LABEL.m[a.m]) why.push(`both ${TAG_LABEL.m[a.m]}`);
 
   return { score: Math.min(1, score), why };
 }
@@ -475,7 +481,7 @@ function openFood(n){
 
   openSheet(`
     <h2>${esc(f.n)}</h2>
-    <p class="hint">${f.t.join(' · ')} · ${TAG_LABEL.w[f.w]} · ${f.p[0]}</p>
+    <p class="hint">${[f.t.join(' · '), TAG_LABEL.w[f.w], f.p[0]].filter(Boolean).join(' · ')}</p>
 
     ${sim && sim.why.length ? `<div class="sheet-sec">
       <p class="why">Closest to <b>${esc(sim.from)}</b> — ${esc(sim.why.join(', '))}.</p>
