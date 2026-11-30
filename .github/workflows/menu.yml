@@ -1,0 +1,39 @@
+name: Refresh dining menu
+
+# The W&L feed sends no CORS headers, so the browser can't read it directly.
+# This fetches it server-side and commits menu.json, which the app then loads
+# from its own origin. Runs on its own — nothing to maintain.
+
+on:
+  schedule:
+    - cron: '20 9 * * *'    # 09:20 UTC — about 4:20am Lexington time
+    - cron: '20 15 * * *'   # again mid-morning, in case the menu changed
+  workflow_dispatch:         # also runnable by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: menu-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and parse the menu feed
+        run: python3 tools/fetch_menu.py
+
+      - name: Commit if the menu actually changed
+        run: |
+          if git diff --quiet -- menu.json; then
+            echo "menu unchanged — nothing to commit"
+            exit 0
+          fi
+          git config user.name  "menu-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add menu.json
+          git commit -m "Update dining menu $(date -u +%Y-%m-%d)"
+          git push
