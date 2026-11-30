@@ -441,9 +441,20 @@ function menuCard(){
       }).join('')}
     </div>
     <button class="btn ghost full" onclick="openMenuSheet()">See the whole menu</button>
-    ${MENU.updated ? `<p class="hint" style="text-align:center">Menu updated
-      ${new Date(MENU.updated).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</p>` : ''}
+    ${menuAge()}
   </div>`;
+}
+
+/* The feed is a whole week keyed by weekday, so a stale file keeps "working"
+   while quietly showing last week's food. Say so rather than lying. */
+function menuAge(){
+  if(!MENU || !MENU.updated) return '';
+  const days = Math.floor((Date.now() - new Date(MENU.updated)) / 864e5);
+  if(days <= 8) return `<p class="hint" style="text-align:center">Menu updated
+    ${new Date(MENU.updated).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</p>`;
+  return `<p class="hint" style="text-align:center;color:var(--warm)">
+    This menu is ${days} days old, so it may not match what's actually out.
+    The daily refresh may have stopped.</p>`;
 }
 
 function wireMenuRows(){
