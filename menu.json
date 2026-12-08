@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08T04:25:54+00:00",
- "feed_built": "12/7/2026 4:40:40 PM",
+ "updated": "2026-12-08T21:23:48+00:00",
+ "feed_built": "12/8/2026 4:23:45 PM",
  "source": "https://my.wlu.edu/x21625.xml",
  "venues": {
   "Cafe 77": {
@@ -18,15 +18,6 @@
      "section": "Daily Special",
      "items": [
       "Bacon, Cheddar Tomato Grilled Cheese",
-      "Crinkle Cut Fries - Fountain Drink"
-     ]
-    }
-   ],
-   "Wednesday": [
-    {
-     "section": "Daily Special",
-     "items": [
-      "Chicken Parmesan Sandwich",
       "Crinkle Cut Fries - Fountain Drink"
      ]
     }
@@ -925,11 +916,7 @@
     {
      "section": "Sorority Lunch",
      "items": [
-      "French Onion Dip",
-      "Red Wine Vinegar Pasta Salad",
-      "Citrus Broccoli",
-      "Kettle Style Potato Chips",
-      "Turkey Reuben Sandwich"
+      "Chef's Choice"
      ]
     },
     {
@@ -948,11 +935,7 @@
     {
      "section": "Sorority Lunch",
      "items": [
-      "Hot Honey Carrots",
-      "Hawaiian Chicken Kabobs",
-      "Roasted Green Beans",
-      "Lemon Rice",
-      "Coconut Shrimp"
+      "Chef's Choice"
      ]
     }
    ]
